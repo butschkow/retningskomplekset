@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Retningskomplekset
 
-## Getting Started
+Web-app til at træne retningskomplekset i fritidssejlads hjemme: vindretninger og halse, luv og læ,
+skære op og falde af, stagvende og bomme, vinden rummer og skraller, samt sammensatte opgaver.
+Bygget på undervisningsmaterialet "Retningskomplekset" (2024).
 
-First, run the development server:
+Stack: Next.js 16 (App Router), TypeScript, Supabase (Postgres, Auth) i EU (Frankfurt).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Faglig verifikation
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Alle vinkelgrænser for vindretninger ligger i én fil: [`src/lib/sejlads/vinkler.ts`](src/lib/sejlads/vinkler.ts).
+De er et udkast og skal godkendes af en instruktør. Retter du tallene der, retter lektioner, øvelser og eksamen sig.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Regler for rorpind, korteste vej (stagvende/bomme) og rummer/skraller ligger i
+[`src/lib/sejlads/model.ts`](src/lib/sejlads/model.ts) og er testet mod eksemplerne i PPTX'en.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Point og beståelse
 
-## Learn More
+- Hvert rigtigt delsvar giver 1 point. En sammensat opgave med 4 delspørgsmål giver op til 4 point.
+- Beståelsesgrænsen sættes i procent pr. forløb, så den holder, når antallet af opgaver ændres.
+- Eksamensopgaver genereres på ny ved hvert forsøg. Admin kan begrænse antal forsøg.
+- Eksamen rettes på serveren. Facit sendes ikke til browseren under eksamen.
 
-To learn more about Next.js, take a look at the following resources:
+## Roller
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Administrator**: opretter og inviterer brugere, hold og forløb.
+- **Instruktør**: ser resultater.
+- **Elev**: lektioner, øvelser og forløb.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Brugere logger ind med et link på e-mail (ingen kodeord). Kun inviterede brugere kan logge ind.
 
-## Deploy on Vercel
+## Opsætning
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. `cp .env.example .env.local` og indsæt `SUPABASE_SECRET_KEY` fra Supabase > Project Settings > API Keys.
+2. `npm install`
+3. Opret den første administrator: `npm run opret-admin -- "Dit navn" din@email.dk`
+4. `npm run dev` og åbn http://localhost:3000
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+I Supabase > Authentication:
+- **Sign In / Providers**: slå "Allow new users to sign up" fra (kun invitation).
+- **URL Configuration**: sæt Site URL til appens adresse og tilføj `http://localhost:3000/**` og produktionsadressen under Redirect URLs.
+- Supabase' indbyggede mailafsender er begrænset til få mails i timen. Opsæt egen SMTP før rigtige hold inviteres.
+
+Databaseskemaet ligger i `supabase/migrations/`.
+
+## Test
+
+`npm test` kører enhedstests af vinkler, regler og opgavegenerator.
