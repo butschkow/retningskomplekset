@@ -1,9 +1,6 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
-};
+// Appen er næsten udelukkende personlig og dynamisk (login, forsøg), så Cache Components er slået fra.
+const nextConfig: NextConfig = {};
 
 export default nextConfig;
