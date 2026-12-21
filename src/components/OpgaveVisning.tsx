@@ -42,8 +42,8 @@ export default function OpgaveVisning({ opgave, svar, onSvar, rettet, facit, nr 
                   vind2={laast && ok === false && f ? facitVind(f) : null}
                   label="Træk vinden rundt om båden"
                 />
-                {!laast && <p className="hjaelp">Træk den sorte vindmarkør rundt om båden, eller brug piletasterne.</p>}
-                {laast && ok === false && <p className="hjaelp">Den blå markør viser en rigtig placering.</p>}
+                {!laast && <p className="hjaelp">Træk vindmarkøren rundt om båden, eller brug piletasterne.</p>}
+                {laast && ok === false && <p className="hjaelp">Den gule markør viser en rigtig placering.</p>}
               </>
             )}
             {d.type === "rorpind" && (

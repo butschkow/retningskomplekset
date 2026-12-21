@@ -27,8 +27,9 @@ export default async function Oversigt() {
       </div>
       <h2>Øv enkelte emner</h2>
       <div className="kort-liste">
-        {EMNER.map((e) => (
+        {EMNER.map((e, i) => (
           <Link key={e.id} href={`/emner/${e.id}`} className="kort">
+            <div className="nr">Emne {i + 1}</div>
             <h3>{e.navn}</h3>
             <p>{e.kort}</p>
           </Link>
