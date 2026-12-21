@@ -149,3 +149,30 @@ td { text-align: left; padding: 10px 6px; border-bottom: 1px solid var(--linje);
 }
 .advarsel button { min-height: 40px; }
 button.fare { background: var(--roed); border-color: var(--roed); color: #fff; font-weight: 600; }
+
+/* Levende hav, vind og sejl */
+.boelger { animation: drift 5s linear infinite; }
+@keyframes drift { to { transform: translateY(40px); } }
+.vindstribe { opacity: 0; animation: stribe 2.2s linear infinite; }
+@keyframes stribe {
+  0% { transform: translateY(-230px); opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.9; }
+  100% { transform: translateY(230px); opacity: 0; }
+}
+.sejl { transition: transform 0.6s ease; transform-box: view-box; transform-origin: 0 -30px; }
+.sejl.blafrer path { animation: blafr 0.35s ease-in-out infinite alternate; transform-box: view-box; transform-origin: 0 -30px; }
+@keyframes blafr { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .boelger, .vindstribe, .sejl.blafrer path { animation: none; }
+  .vindstribe { opacity: 0.6; transform: none; }
+}
+
+.scene3d { width: 100%; aspect-ratio: 1 / 0.68; border-radius: 14px; overflow: hidden; background: #9bd8f0; cursor: grab; }
+.scene3d canvas { display: block; }
+.scene3d.venter { display: grid; place-items: center; color: var(--daempet); }
+.visningsvalg { justify-content: space-between; margin-bottom: 10px; }
+.segment { display: inline-flex; background: #fff; border: 1px solid var(--linje); border-radius: 12px; padding: 3px; }
+.segment button { border: 0; min-height: 38px; border-radius: 9px; padding: 6px 12px; }
+.segment .valgt { background: var(--ink); color: #fff; }
+.vejrvalg { margin: 0; display: inline-flex; align-items: center; gap: 6px; }

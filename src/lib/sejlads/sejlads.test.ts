@@ -72,3 +72,14 @@ describe("generator", () => {
     expect(r.maks).toBe(ops.reduce((s, o) => s + o.facit.length, 0));
   });
 });
+
+import { sejlstilling } from "./model";
+describe("sejlstilling", () => {
+  it("bommen står i læ og åbner mere jo mere agterlig vind", () => {
+    expect(sejlstilling(48)).toMatchObject({ side: "bagbord", blafrer: false });
+    expect(sejlstilling(312).side).toBe("styrbord");
+    expect(sejlstilling(132).vinkel).toBeGreaterThan(sejlstilling(48).vinkel);
+    expect(sejlstilling(0).blafrer).toBe(true);
+    expect(sejlstilling(30).blafrer).toBe(true);
+  });
+});

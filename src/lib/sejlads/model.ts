@@ -88,3 +88,18 @@ export function rumSkral(fraVind: number, tilVind: number): "rummer" | "skraller
   if (d === 0) return null;
   return d > 0 ? "rummer" : "skraller";
 }
+
+/**
+ * Hvordan storsejlet står for en given vind (til visning, ikke bedømmelse).
+ * vinkel: bommens vinkel fra midterlinjen i grader. side: hvilken side bommen står i (altid læ).
+ * blafrer: sejlet kan ikke trække (vindens øje / no-go).
+ */
+export function sejlstilling(vind: number): { vinkel: number; side: Side; blafrer: boolean } {
+  const a = absVinkel(vind);
+  const k = klassificer(vind);
+  const luv = vindSide(vind) ?? "styrbord";
+  const side = modsat(luv);
+  if (!k.sejlbar) return { vinkel: 0, side, blafrer: true };
+  const vinkel = Math.max(8, Math.min(85, (a - 30) * 0.6));
+  return { vinkel: Math.round(vinkel), side, blafrer: false };
+}
