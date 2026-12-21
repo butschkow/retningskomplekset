@@ -1,23 +1,12 @@
 "use client";
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Baad from "./Baad";
-import type { Vejr } from "./Scene3D";
 import { klassificer, kursTekst, vindSide, rorpindFor, SIDE_NAVN, modsat, normaliser, type Side } from "@/lib/sejlads/model";
 import type { Emne } from "@/lib/sejlads/emner";
-
-const Scene3D = lazy(() => import("./Scene3D"));
-
-const VEJRVALG: { id: Vejr; navn: string }[] = [
-  { id: "sol", navn: "Sol" },
-  { id: "overskyet", navn: "Overskyet" },
-  { id: "regn", navn: "Regn og blæst" },
-];
 
 export default function Demo({ type }: { type: Emne["demo"] }) {
   const [vind, setVind] = useState(type === "rorpind" || type === "vendinger" ? 90 : 45);
   const [pind, setPind] = useState<Side | null>(null);
-  const [visning, setVisning] = useState<"3d" | "oppefra">("3d");
-  const [vejr, setVejr] = useState<Vejr>("sol");
   const [drejer, setDrejer] = useState<string | null>(null);
   const anim = useRef(0);
   useEffect(() => () => cancelAnimationFrame(anim.current), []);
@@ -54,24 +43,7 @@ export default function Demo({ type }: { type: Emne["demo"] }) {
 
   return (
     <div className="demo">
-      <div className="visningsvalg raekke">
-        <div className="segment" role="group" aria-label="Visning">
-          <button type="button" className={visning === "3d" ? "valgt" : ""} onClick={() => setVisning("3d")}>3D skråt bagfra</button>
-          <button type="button" className={visning === "oppefra" ? "valgt" : ""} onClick={() => setVisning("oppefra")}>Ovenfra</button>
-        </div>
-        {visning === "3d" && (
-          <label className="vejrvalg">Vejr{" "}
-            <select value={vejr} onChange={(e) => setVejr(e.target.value as Vejr)}>
-              {VEJRVALG.map((v) => <option key={v.id} value={v.id}>{v.navn}</option>)}
-            </select>
-          </label>
-        )}
-      </div>
-      {visning === "3d" ? (
-        <Suspense fallback={<div className="scene3d venter">Indlæser 3D …</div>}><Scene3D vind={vind} onVind={setVind} rorpind={pind} vejr={vejr} /></Suspense>
-      ) : (
-        <Baad vind={vind} onVind={setVind} sektorer={type === "sektorer"} luvMarkering={type === "luv"} rorpind={pind} />
-      )}
+      <Baad vind={vind} onVind={setVind} sektorer={type === "sektorer"} luvMarkering={type === "luv"} rorpind={pind} />
       {medRor && (
         <div className="rorknapper">
           <button type="button" className={pind === "bagbord" ? "valgt" : ""} onClick={() => vaelgPind("bagbord")}>← Rorpind mod bagbord</button>
@@ -80,7 +52,7 @@ export default function Demo({ type }: { type: Emne["demo"] }) {
       )}
       <p className="demo-tekst" aria-live="polite">{tekst}</p>
       {drejer && medRor && <p className="hjaelp">{drejer}</p>}
-      <p className="hjaelp">{visning === "3d" ? "Træk på vandet for at flytte vinden. Skift til Ovenfra for at aflæse vinklerne præcist." : "Træk vindmarkøren rundt om båden."}</p>
+      <p className="hjaelp">Træk vindmarkøren rundt om båden.</p>
     </div>
   );
 }

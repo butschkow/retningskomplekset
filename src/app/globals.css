@@ -168,11 +168,3 @@ button.fare { background: var(--roed); border-color: var(--roed); color: #fff; f
   .vindstribe { opacity: 0.6; transform: none; }
 }
 
-.scene3d { width: 100%; aspect-ratio: 1 / 0.68; border-radius: 14px; overflow: hidden; background: #9bd8f0; cursor: grab; }
-.scene3d canvas { display: block; }
-.scene3d.venter { display: grid; place-items: center; color: var(--daempet); }
-.visningsvalg { justify-content: space-between; margin-bottom: 10px; }
-.segment { display: inline-flex; background: #fff; border: 1px solid var(--linje); border-radius: 12px; padding: 3px; }
-.segment button { border: 0; min-height: 38px; border-radius: 9px; padding: 6px 12px; }
-.segment .valgt { background: var(--ink); color: #fff; }
-.vejrvalg { margin: 0; display: inline-flex; align-items: center; gap: 6px; }
